@@ -1,0 +1,14 @@
+name = "meridian"
+main = "index.js"
+compatibility_date = "2026-12-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "meridian"
+database_id = "c9a06d07-0bc3-4c87-936d-40bfda644b8e"
+
+[triggers]
+crons = ["30 0 * * *", "30 6 * * *", "30 12 * * *", "30 18 * * *"]
+
+[vars]
+BASE_URL = "https://meridian.syedmaaz1718.workers.dev"

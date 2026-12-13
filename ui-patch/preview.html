@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian — Bengaluru Tech Events Calendar</title>
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<meta name="description" content="Every tech event in Bengaluru in one calendar. AI meetups, founder nights, hackathons and dev talks, updated daily with direct registration links.">
+<link rel="stylesheet" href="assets/fa.css">
+<link rel="stylesheet" href="app.patched.css">
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="/">
+      <span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3.5 15.5H8.2L10.8 7.6L13.4 19L16 11.6H20.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><div class="brand-name">Meridian</div><div class="brand-sub">Bengaluru Tech Calendar</div></div>
+    </a>
+    <nav class="nav">
+      <a class="on" href="/"><i class="fa-solid fa-house"></i><span>Home</span></a>
+      <a href="/calendar"><i class="fa-solid fa-calendar-days"></i><span>Calendar</span></a>
+      <a href="/events"><i class="fa-solid fa-ticket"></i><span>Events</span></a>
+      <a href="/venues"><i class="fa-solid fa-location-dot"></i><span>Venues</span></a>
+      <a href="/communities"><i class="fa-solid fa-user-group"></i><span>Communities</span></a>
+      <a href="/organisers"><i class="fa-solid fa-bullhorn"></i><span>For Organisers</span></a>
+    </nav>
+    <div class="hdr-right">
+      <span class="sync"><i></i> Updated 12:01 pm today</span>
+      <a class="btn btn-primary" href="/submit"><i class="fa-solid fa-plus"></i> Add an Event</a>
+      <button class="icon-btn burger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+</header>
+<div class="mmenu" id="mmenu" aria-hidden="true">
+  <div class="mmenu-bg" data-close></div>
+  <div class="mmenu-panel" role="dialog" aria-label="Menu">
+    <div class="mmenu-head"><b style="font-size:13px;font-weight:900">Menu</b><button class="icon-btn" data-close aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
+    <a href="/"><i class="fa-solid fa-house" style="font-size:11px;color:var(--brand-600)"></i> Home</a>
+    <a href="/calendar"><i class="fa-solid fa-calendar-days" style="font-size:11px;color:var(--brand-600)"></i> Calendar</a>
+    <a href="/venues"><i class="fa-solid fa-location-dot" style="font-size:11px;color:var(--brand-600)"></i> Venues</a>
+    <a href="/communities"><i class="fa-solid fa-users" style="font-size:11px;color:var(--brand-600)"></i> Communities</a>
+    <a href="/organisers"><i class="fa-solid fa-bullhorn" style="font-size:11px;color:var(--brand-600)"></i> For organisers</a>
+    <a href="/submit"><i class="fa-solid fa-circle-plus" style="font-size:11px;color:var(--brand-600)"></i> Submit an event</a>
+    <a href="/events"><i class="fa-solid fa-mobile-screen-button" style="font-size:11px;color:var(--brand-600)"></i> Get the app</a>
+    <a class="btn btn-primary" href="/events"><i class="fa-solid fa-ticket"></i> Browse all events</a>
+  </div>
+</div>
+
+
+<main>
+<section class="hero">
+  <div class="hero-glow"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="pill"><i class="fa-solid fa-satellite-dish"></i> Bengaluru · Live Tech Calendar</span>
+      <h1>Every tech event in India.
+        <span class="grad">One calendar,<br>updated daily.</span>
+      </h1>
+      <p class="lede">AI meetups, founder nights, hackathons and dev talks across the city. Hand-checked listings, real venues and a direct registration link on every card, so you never land on a dead page.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary btn-lg" href="/calendar"><i class="fa-solid fa-calendar-check"></i> Browse the calendar</a>
+        <a class="btn btn-ghost btn-lg" href="/#week"><i class="fa-solid fa-calendar-week"></i> This week</a>
+      </div>
+      <div class="citybar"><div class="citysel"><select id="city" aria-label="Choose a city" data-current="bengaluru"><option value="">Choose a city…</option><option value="bengaluru" selected>Bengaluru — 46</option><option value="gurugram">Gurugram — 18</option><option value="mumbai">Mumbai — 17</option><option value="chennai">Chennai — 16</option><option value="noida">Noida — 13</option><option value="ahmedabad">Ahmedabad — 7</option><option value="hyderabad">Hyderabad — 5</option><option value="indore">Indore — 4</option><option value="jaipur">Jaipur — 3</option><option value="pune">Pune — 3</option><option value="goa">Goa — 2</option><option value="kochi">Kochi — 2</option><option value="kolkata">Kolkata — 2</option><option value="new-delhi">New Delhi — 2</option></select><i class="fa-solid fa-chevron-down"></i></div><button class="btn btn-primary" id="go"><i class="fa-solid fa-magnifying-glass"></i> Show events</button></div>
+      <div class="citychips" id="chips"></div>
+      <div class="coverstrip"><span><b>140</b> events in 14 cities</span><span>Sources: <b>Luma, Allevents, Eventbrite, Meetup</b></span></div>
+      <div class="hero-stats"><div><b>140</b><span>Live listings</span></div><div><b>111</b><span>Venues</span></div><div><b>4</b><span>Sources</span></div></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-glow-a"></div><div class="panel-glow-b"></div>
+      <div class="panel-card">
+        <div class="panel-head">
+          <div class="who">
+            <span class="mark"><svg width="15" height="15" viewBox="0 0 24 24" fill="none"><path d="M3.5 15.5H8.2L10.8 7.6L13.4 19L16 11.6H20.5" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <div>
+              <b>Meridian Calendar <span class="live">LIVE</span></b>
+              <small>One connected feed across the city</small>
+            </div>
+          </div>
+          <span class="edition" style="font-size:10px;font-weight:800;color:var(--s400);display:flex;align-items:center;gap:4px"><i class="fa-solid fa-location-dot" style="color:var(--brand-500)"></i> Bengaluru Edition</span>
+        </div>
+        <div class="panel-tabs"><span class="on">This week</span><span>Today</span><span>Saved</span></div>
+        <div class="panel-list"><div class="pn">
+    <div class="pn-date"><b>13</b><span>DEC</span></div>
+    <div class="pn-body"><b>Beyond AI Agents: The AI Stack for PMs</b><span>1:00PM · Navpada</span></div>
+    <i class="dot" style="background:#7F00FF"></i>
+  </div><div class="pn">
+    <div class="pn-date"><b>13</b><span>DEC</span></div>
+    <div class="pn-body"><b>Cloud DevOps &amp;amp Incident Lab Gurugram</b><span>2:00PM · Gurugram</span></div>
+    <i class="dot" style="background:#38BDF8"></i>
+  </div><div class="pn">
+    <div class="pn-date"><b>14</b><span>DEC</span></div>
+    <div class="pn-body"><b>November Networks</b><span>5:30AM · Fettle Fitness and Sports</span></div>
+    <i class="dot" style="background:#10b981"></i>
+  </div><div class="pn">
+    <div class="pn-date"><b>14</b><span>DEC</span></div>
+    <div class="pn-body"><b>Future Money Conference 2025</b><span>5:30AM · Pune International Exinition and Conve</span></div>
+    <i class="dot" style="background:#10b981"></i>
+  </div></div>
+        <div class="panel-foot"><span>+ 64 more this week</span><a href="/calendar">Open calendar <i class="fa-solid fa-arrow-right"></i></a></div>
+      </div>
+      <div class="float-chip"><span class="ic"><i class="fa-solid fa-arrows-rotate"></i></span><div><b>Synced 13 Dec, 12:01 pm IST</b><span>2 new events added today</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec alt" id="week">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="pill"><i class="fa-solid fa-bolt"></i> Live this week</span>
+      <h2>This week in Bengaluru</h2>
+      <p>Sun, 13 Dec – Sat, 19 Dec, 2026 · 62 events across 53 venues, last refresh 13 Dec, 12:01 pm IST.</p>
+    </div>
+    <div class="week">
+      <div class="week-head">
+        <div><h3>13 December 2026 – 19 December 2026</h3><p>62 events · 53 venues · 5 categories</p></div>
+        <a class="btn btn-ghost btn-sm" href="/calendar">Full month <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+      <div class="week-grid"><div class="day today"><span class="dname">Sun</span><span class="dnum">13</span><a class="mini" href="/event/beyond-ai-agents-the-ai-stack-for-pms-20261213">Beyond AI Agents: The AI Sta…<em>1P · Navpada</em></a><a class="mini" href="/event/cloud-devops-amp-incident-lab-gurugram-20261213">Cloud DevOps &amp;amp Incident L…<em>2P · Gurugram</em></a></div>
+        <div class="day"><span class="dname">Mon</span><span class="dnum">14</span><a class="mini" href="/event/november-networks-20261214-2">November Networks<em>5:30A · Fettle Fitness and S</em></a><a class="mini" href="/event/future-money-conference-2025-20261214">Future Money Conference 2025<em>5:30A · Pune International E</em></a><span class="mini more">+2 more</span></div>
+        <div class="day"><span class="dname">Tue</span><span class="dnum">15</span><a class="mini" href="/event/startup-pitches-by-cedat-20261215">Startup Pitches by CEDAT<em>— · IKP EDEN</em></a><a class="mini" href="/event/free-gen-ai-agentic-ai-demo-at-emexo-20261215">Free Gen AI &amp; Agentic AI Dem…<em>— · eMexo Technologies</em></a><span class="mini more">+5 more</span></div>
+        <div class="day"><span class="dname">Wed</span><span class="dnum">16</span><a class="mini" href="/event/namma-bengaluru-startups-meetup-by-cedat-20261216">Namma Bengaluru Startups Mee…<em>— · Karnataka Digital Ec</em></a><a class="mini" href="/event/founders-meet-up-bangalore-networking-for-founders-professionals-20261216">Founders Meet-up | Bangalore…<em>— · 403 Forbidden Bar</em></a><span class="mini more">+4 more</span></div>
+        <div class="day"><span class="dname">Thu</span><span class="dnum">17</span><a class="mini" href="/event/zooming-in-zooming-out-annual-phd-workshop-2026-20261217">Zooming In, Zooming Out Annu…<em>— · Institute of Public </em></a><a class="mini" href="/event/north-bengaluru-startups-meetup-by-cedat-20261217-2">North Bengaluru Startups Mee…<em>5:30A · Cortis Medtech Pvt.L</em></a><span class="mini more">+5 more</span></div>
+        <div class="day"><span class="dname">Fri</span><span class="dnum">18</span><a class="mini" href="/event/startup-founders-meetup-by-cedat-20261218">Startup Founders Meetup by C…<em>— · IKP EDEN</em></a><a class="mini" href="/event/tte-business-meet-b2b-networking-founders-startups-20261218">TTE Business Meet | B2B Netw…<em>5:30A · Bloom Hub | Guindy</em></a><span class="mini more">+4 more</span></div>
+        <div class="day"><span class="dname">Sat</span><span class="dnum">19</span><a class="mini" href="/event/founders-investors-xplore-by-cedat-20261219">Founders &amp; Investors Xplore …<em>— · Bangalore Bioinnovat</em></a><a class="mini" href="/event/startup-mixer-bengaluru-20261219">Startup Mixer (Bengaluru)<em>— · 6th Block</em></a><span class="mini more">+28 more</span></div></div>
+    </div>
+  </div>
+</section>
+<section class="sec" id="categories">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="pill"><i class="fa-solid fa-layer-group"></i> Find your people</span>
+      <h2>Browse by category</h2>
+      <p>Six tracks, each with its own weekly rhythm of talks, demos and build nights.</p>
+    </div>
+    <div class="grid g3"><a class="card cat" href="/calendar?cat=AI%20%26%20ML"><div class="cat-top"><span class="ci" style="background:#7F00FF1f;color:#7F00FF"><i class="fa-solid fa-brain"></i></span><b>AI &amp; ML</b><span class="count">45</span></div><p style="font-size:11px;line-height:1.55;color:var(--s500);font-weight:500;margin:0">Model releases, evals and production ML, from paper clubs to applied build nights.</p><div class="chain"><s>45 live</s><s>Next: Beyond AI Agents: The AI Stack…</s></div><span class="link">Browse ai <i class="fa-solid fa-arrow-right" style="font-size:8px"></i></span></a>
+      <a class="card cat" href="/calendar?cat=Startups%20%26%20VC"><div class="cat-top"><span class="ci" style="background:#10b9811f;color:#10b981"><i class="fa-solid fa-rocket"></i></span><b>Startups &amp; VC</b><span class="count">42</span></div><p style="font-size:11px;line-height:1.55;color:var(--s500);font-weight:500;margin:0">Founder circles, demo days and investor hours, mostly by application.</p><div class="chain"><s>42 live</s><s>Next: November Networks</s></div><span class="link">Browse startups <i class="fa-solid fa-arrow-right" style="font-size:8px"></i></span></a>
+      <a class="card cat" href="/calendar?cat=Hackathons"><div class="cat-top"><span class="ci" style="background:#f59e0b1f;color:#f59e0b"><i class="fa-solid fa-code-branch"></i></span><b>Hackathons</b><span class="count">6</span></div><p style="font-size:11px;line-height:1.55;color:var(--s500);font-weight:500;margin:0">24 to 48 hour builds, campus sprints and open data challenges with real prizes.</p><div class="chain"><s>6 live</s><s>Next: Build Live, Build Together: Se…</s></div><span class="link">Browse hackathons <i class="fa-solid fa-arrow-right" style="font-size:8px"></i></span></a>
+      <a class="card cat" href="/calendar?cat=Meetups"><div class="cat-top"><span class="ci" style="background:#4682B41f;color:#4682B4"><i class="fa-solid fa-users"></i></span><b>Meetups</b><span class="count">32</span></div><p style="font-size:11px;line-height:1.55;color:var(--s500);font-weight:500;margin:0">Language groups and dev meetups, usually free and usually every month.</p><div class="chain"><s>32 live</s><s>Next: World Data Center Summit - Ind…</s></div><span class="link">Browse meetups <i class="fa-solid fa-arrow-right" style="font-size:8px"></i></span></a>
+      <a class="card cat" href="/calendar?cat=Product%20%26%20Design"><div class="cat-top"><span class="ci" style="background:#f43f5e1f;color:#f43f5e"><i class="fa-solid fa-pen-nib"></i></span><b>Product &amp; Design</b><span class="count">10</span></div><p style="font-size:11px;line-height:1.55;color:var(--s500);font-weight:500;margin:0">Roadmaps, portfolios and design critiques with people who ship.</p><div class="chain"><s>10 live</s><s>Next: Techfest IoT using Arduino or …</s></div><span class="link">Browse product <i class="fa-solid fa-arrow-right" style="font-size:8px"></i></span></a>
+      <a class="card cat" href="/calendar?cat=Cloud%20%26%20DevOps"><div class="cat-top"><span class="ci" style="background:#38BDF81f;color:#38BDF8"><i class="fa-solid fa-cloud"></i></span><b>Cloud &amp; DevOps</b><span class="count">5</span></div><p style="font-size:11px;line-height:1.55;color:var(--s500);font-weight:500;margin:0">Kubernetes, platform engineering and SRE war stories from teams running it.</p><div class="chain"><s>5 live</s><s>Next: Cloud DevOps &amp;amp Incident Lab…</s></div><span class="link">Browse cloud <i class="fa-solid fa-arrow-right" style="font-size:8px"></i></span></a></div>
+  </div>
+</section>
+
+<section class="sec alt" id="events">
+  <div class="wrap">
+    <div class="sec-bar">
+      <div>
+        <span class="pill"><i class="fa-solid fa-ticket"></i> Happening soon</span>
+        <h2>Upcoming in Bengaluru</h2>
+        <p>Next 10 days · 79 events · last refresh 13 Dec, 12:01 pm IST</p>
+      </div>
+      <div class="filters"><a class="fchip on" href="/">All events <em>140</em></a>
+      <a class="fchip " href="/?cat=AI%20%26%20ML">AI &amp; ML <em>45</em></a>
+      <a class="fchip " href="/?cat=Startups%20%26%20VC">Startups &amp; VC <em>42</em></a>
+      <a class="fchip " href="/?cat=Hackathons">Hackathons <em>6</em></a>
+      <a class="fchip " href="/?cat=Meetups">Meetups <em>32</em></a>
+      <a class="fchip " href="/?cat=Product%20%26%20Design">Product &amp; Design <em>10</em></a>
+      <a class="fchip " href="/?cat=Cloud%20%26%20DevOps">Cloud &amp; DevOps <em>5</em></a></div>
+    </div>
+    <div class="grid g3"><article class="card ev">
+  <div class="ev-top">
+    <div class="dt"><b>13</b><span>DEC</span></div>
+    <span class="chip c-ai">AI &amp; ML</span>
+  </div>
+  <h3><a href="/event/beyond-ai-agents-the-ai-stack-for-pms-20261213" style="color:inherit">Beyond AI Agents: The AI Stack for PMs</a></h3>
+  <p class="sub">Community event in Mumbai.</p>
+  <div class="ev-meta">
+    <span><i class="fa-solid fa-clock"></i> Today, 1:00PM IST</span>
+    <span><i class="fa-solid fa-location-dot"></i> Navpada</span>
+  </div>
+  <div class="ev-foot">
+    <span class="price">See page</span>
+    <span class="going"><i class="fa-solid fa-signal" style="font-size:9px;color:var(--s300)"></i> Luma</span>
+    <a class="btn btn-primary btn-sm" href="/event/beyond-ai-agents-the-ai-stack-for-pms-20261213" rel="noopener">Register <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</article>
+<article class="card ev">
+  <div class="ev-top">
+    <div class="dt"><b>13</b><span>DEC</span></div>
+    <span class="chip c-cloud">CLOUD &amp; DEVOPS</span>
+  </div>
+  <h3><a href="/event/cloud-devops-amp-incident-lab-gurugram-20261213" style="color:inherit">Cloud DevOps &amp;amp Incident Lab Gurugram</a></h3>
+  <p class="sub">Community event in Gurugram.</p>
+  <div class="ev-meta">
+    <span><i class="fa-solid fa-clock"></i> Today, 2:00PM IST</span>
+    <span><i class="fa-solid fa-location-dot"></i> Gurugram</span>
+  </div>
+  <div class="ev-foot">
+    <span class="price">See page</span>
+    <span class="going"><i class="fa-solid fa-signal" style="font-size:9px;color:var(--s300)"></i> Source</span>
+    <a class="btn btn-primary btn-sm" href="/event/cloud-devops-amp-incident-lab-gurugram-20261213" rel="noopener">Register <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</article>
+<article class="card ev">
+  <div class="ev-top">
+    <div class="dt"><b>14</b><span>DEC</span></div>
+    <span class="chip c-start">STARTUPS &amp; VC</span>
+  </div>
+  <h3><a href="/event/november-networks-20261214-2" style="color:inherit">November Networks</a></h3>
+  <p class="sub">An energetic in-person networking event connecting students and beginners with startup founders and ecosystem leaders.</p>
+  <div class="ev-meta">
+    <span><i class="fa-solid fa-clock"></i> Tomorrow, 5:30AM IST</span>
+    <span><i class="fa-solid fa-location-dot"></i> Fettle Fitness and Sports</span>
+  </div>
+  <div class="ev-foot">
+    <span class="price">See page</span>
+    <span class="going"><i class="fa-solid fa-signal" style="font-size:9px;color:var(--s300)"></i> Eventbrite</span>
+    <a class="btn btn-primary btn-sm" href="/event/november-networks-20261214-2" rel="noopener">Register <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</article>
+<article class="card ev">
+  <div class="ev-top">
+    <div class="dt"><b>14</b><span>DEC</span></div>
+    <span class="chip c-start">STARTUPS &amp; VC</span>
+  </div>
+  <h3><a href="/event/future-money-conference-2025-20261214" style="color:inherit">Future Money Conference 2025</a></h3>
+  <p class="sub">The Future Money Conference brings together thought leaders to explore the dynamic and fast-changing world of digital assets, blockc…</p>
+  <div class="ev-meta">
+    <span><i class="fa-solid fa-clock"></i> Tomorrow, 5:30AM IST</span>
+    <span><i class="fa-solid fa-location-dot"></i> Pune International Exinition and Convention Center</span>
+  </div>
+  <div class="ev-foot">
+    <span class="price">See page</span>
+    <span class="going"><i class="fa-solid fa-signal" style="font-size:9px;color:var(--s300)"></i> Eventbrite</span>
+    <a class="btn btn-primary btn-sm" href="/event/future-money-conference-2025-20261214" rel="noopener">Register <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</article>
+<article class="card ev">
+  <div class="ev-top">
+    <div class="dt"><b>14</b><span>DEC</span></div>
+    <span class="chip c-ai">AI &amp; ML</span>
+  </div>
+  <h3><a href="/event/india-artificial-intelligence-the-future-of-work-20261214" style="color:inherit">INDIA: Artificial Intelligence &amp; the Future of Work</a></h3>
+  <p class="sub">What is the impact of AI on the future of work in the blue-collar sector in India, and West Bengal in particular?</p>
+  <div class="ev-meta">
+    <span><i class="fa-solid fa-clock"></i> Tomorrow, 5:30AM IST</span>
+    <span><i class="fa-solid fa-location-dot"></i> The Bengal Chamber of Commerce and Industry</span>
+  </div>
+  <div class="ev-foot">
+    <span class="price">See page</span>
+    <span class="going"><i class="fa-solid fa-signal" style="font-size:9px;color:var(--s300)"></i> Eventbrite</span>
+    <a class="btn btn-primary btn-sm" href="/event/india-artificial-intelligence-the-future-of-work-20261214" rel="noopener">Register <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</article>
+<article class="card ev">
+  <div class="ev-top">
+    <div class="dt"><b>14</b><span>DEC</span></div>
+    <span class="chip c-ai">AI &amp; ML</span>
+  </div>
+  <h3><a href="/event/ai-for-the-performing-arts-20261214" style="color:inherit">AI for the Performing Arts</a></h3>
+  <p class="sub">Community event in Mumbai.</p>
+  <div class="ev-meta">
+    <span><i class="fa-solid fa-clock"></i> Tomorrow, 6:00PM IST</span>
+    <span><i class="fa-solid fa-location-dot"></i> Little Theatre: NCPA (Supported by Jefferies)</span>
+  </div>
+  <div class="ev-foot">
+    <span class="price">See page</span>
+    <span class="going"><i class="fa-solid fa-signal" style="font-size:9px;color:var(--s300)"></i> Source</span>
+    <a class="btn btn-primary btn-sm" href="/event/ai-for-the-performing-arts-20261214" rel="noopener">Register <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</article></div>
+    <div class="row" style="justify-content:center;margin-top:22px"><a class="btn btn-ghost btn-lg" href="/events">Browse all 140 events <i class="fa-solid fa-arrow-right"></i></a></div>
+    <p style="text-align:center;font-size:10.5px;font-weight:700;color:var(--s400);margin:18px 0 0"><i class="fa-solid fa-arrow-up-right-from-square" style="font-size:9px"></i> Every Register button opens the organiser's own registration page, not a Meridian page.</p>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="cta">
+  <div class="wrap">
+    <span class="pill"><i class="fa-solid fa-satellite-dish"></i> Direct connection</span>
+    <h2>Never miss a Bengaluru tech night again.</h2>
+    <p>One calendar for the whole city, refreshed four times a day. Save the ones you want and we will keep the rest out of your way.</p>
+    <div class="row">
+      <a class="btn btn-primary btn-lg" href="/calendar"><i class="fa-solid fa-calendar-check"></i> Browse the calendar</a>
+      <a class="btn btn-ghost btn-lg" href="mailto:syedmaaz1718@gmail.com?subject=Weekly%20digest"><i class="fa-solid fa-envelope"></i> Get the weekly digest</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="f-grid">
+    <div>
+      <a class="brand" href="/">
+        <span class="mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M3.5 15.5H8.2L10.8 7.6L13.4 19L16 11.6H20.5" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <div><div class="brand-name">Meridian</div><div class="brand-sub">Bengaluru Tech Calendar</div></div>
+      </a>
+      <p>Every tech event in Bengaluru in one place. Meetups, hackathons, founder nights and conferences, read from the organisers' own public listings and refreshed every morning, with a direct link to each registration page.</p>
+      <div class="f-org"><b>Listings from Luma and Eventbrite</b>Read from public event pages · last refresh 13 Dec, 12:01 pm IST · 140 live listings</div>
+    </div>
+    <div>
+      <h4>Calendar &amp; Navigation</h4>
+      <ul>
+        <li><a href="/calendar">Month calendar</a></li>
+        <li><a href="/events">Upcoming events</a></li>
+        <li><a href="/events">Categories</a></li>
+        <li><a href="/venues">Venues &amp; neighbourhoods</a></li>
+        <li><a href="/communities">Communities</a></li>
+        <li><a href="/organisers">For organisers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Community &amp; Legal</h4>
+      <ul>
+        <li><a href="/organisers">How we source listings</a></li>
+        <li><a href="mailto:syedmaaz1718@gmail.com?subject=Broken%20link%20on%20Meridian">Report a broken link</a></li>
+      </ul>
+      <div class="socials">
+        <a href="/calendar.ics" aria-label="RSS"><i class="fa-solid fa-rss" style="font-size:10px"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Data &amp; Feeds</h4>
+      <ul>
+        <li><span>Last refresh: 13 Dec, 12:01 pm IST</span></li>
+        <li><a href="/calendar.ics">API &amp; calendar feeds</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="f-bottom">
+    <div class="legal"><span>© 2026 Meridian</span><span>Bengaluru, Karnataka</span><span>Real listings, sourced and refreshed daily</span></div>
+    <div class="tagline">Built in Bengaluru. Updated every morning.</div>
+  </div>
+</footer>
+  <script src="app.patched.js" defer></script>
+</body>
+</html>
